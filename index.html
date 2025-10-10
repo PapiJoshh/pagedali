@@ -3,430 +3,506 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manual de Políticas - Envíos Rápidos San Pedro</title>
+    <title>Formatos de Exportación - Piñas de la Costa</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
         body {
             font-family: 'Inter', sans-serif;
         }
-        /* Estilo para el scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
+        .form-container {
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            margin-bottom: 2rem;
+            background-color: white;
+            page-break-inside: avoid;
         }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
+        .form-header {
+            background-color: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1rem 1.5rem;
+            border-top-left-radius: 0.5rem;
+            border-top-right-radius: 0.5rem;
         }
-        ::-webkit-scrollbar-thumb {
-            background: #334155;
-            border-radius: 10px;
+        .form-body {
+            padding: 1.5rem;
         }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #1e293b;
+        .data-field {
+            background-color: #f1f5f9;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            border: 1px solid #e2e8f0;
+            font-weight: 500;
+            min-height: 28px;
         }
-        /* Suavizar el scroll al hacer clic en los enlaces del menú */
-        html {
-            scroll-behavior: smooth;
+        .table-bordered th, .table-bordered td {
+            border: 1px solid #cbd5e1;
+            padding: 0.5rem;
+        }
+        @media print {
+            body {
+                background-color: white;
+            }
+            .form-container {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            .no-print {
+                display: none;
+            }
         }
     </style>
 </head>
-<body class="bg-slate-100">
+<body class="bg-slate-100 text-slate-800 p-4 md:p-8">
 
-    <div class="flex flex-col md:flex-row">
-        <!-- Barra de Navegación Lateral -->
-        <nav class="w-full md:w-1/4 bg-slate-800 text-white h-auto md:h-screen md:sticky top-0 p-6 shadow-lg overflow-y-auto">
-            <div class="text-center mb-8">
-                <h1 class="text-2xl font-bold text-amber-400">ENVÍOS RÁPIDOS</h1>
-                <p class="text-lg font-semibold">SAN PEDRO</p>
-                <p class="text-sm text-slate-300 mt-2">Manual de Políticas</p>
+    <div class="max-w-4xl mx-auto">
+        <header class="text-center mb-8 no-print">
+            <h1 class="text-3xl font-bold text-slate-900">Documentación de Exportación Completa</h1>
+            <p class="text-slate-600 mt-2">Caso práctico: Piñas de la Costa SPR de CV</p>
+        </header>
+
+        <!-- 1. Carta de Instrucciones -->
+        <div class="form-container">
+            <div class="form-header">
+                <h2 class="text-xl font-bold">1. Carta de Instrucciones para Exportación</h2>
             </div>
-            <ul class="space-y-2">
-                <li><a href="#parte1" class="block font-bold text-amber-300 py-1">PARTE 1: Políticas Generales</a></li>
-                <ul class="pl-4 space-y-1 text-sm">
-                    <li><a href="#seccion1" class="block py-1 px-2 rounded-md hover:bg-slate-700">1. Empleo y Contratación</a></li>
-                    <li><a href="#seccion2" class="block py-1 px-2 rounded-md hover:bg-slate-700">2. Código de Conducta</a></li>
-                    <li><a href="#seccion3" class="block py-1 px-2 rounded-md hover:bg-slate-700">3. Compensación y Beneficios</a></li>
-                    <li><a href="#seccion4" class="block py-1 px-2 rounded-md hover:bg-slate-700">4. Horarios y Asistencia</a></li>
-                    <li><a href="#seccion5" class="block py-1 px-2 rounded-md hover:bg-slate-700">5. Salud y Seguridad</a></li>
-                    <li><a href="#seccion6" class="block py-1 px-2 rounded-md hover:bg-slate-700">6. Evaluación y Desarrollo</a></li>
-                    <li><a href="#seccion7" class="block py-1 px-2 rounded-md hover:bg-slate-700">7. Procedimientos Disciplinarios</a></li>
-                </ul>
-
-                <li><a href="#parte2" class="block font-bold text-amber-300 py-1 mt-4">PARTE 2: Políticas Empresariales</a></li>
-                <ul class="pl-4 space-y-1 text-sm">
-                     <li><a href="#seccion8" class="block py-1 px-2 rounded-md hover:bg-slate-700">8. Uso de Activos</a></li>
-                </ul>
-
-                <li><a href="#parte3" class="block font-bold text-amber-300 py-1 mt-4">PARTE 3: Políticas de Envío</a></li>
-                <ul class="pl-4 space-y-1 text-sm">
-                    <li><a href="#seccion9" class="block py-1 px-2 rounded-md hover:bg-slate-700">9. Opciones y Métodos</a></li>
-                    <li><a href="#seccion10" class="block py-1 px-2 rounded-md hover:bg-slate-700">10. Costos de Envío</a></li>
-                    <li><a href="#seccion11" class="block py-1 px-2 rounded-md hover:bg-slate-700">11. Tiempos de Procesamiento</a></li>
-                    <li><a href="#seccion12" class="block py-1 px-2 rounded-md hover:bg-slate-700">12. Seguimiento de Pedidos</a></li>
-                    <li><a href="#seccion13" class="block py-1 px-2 rounded-md hover:bg-slate-700">13. Restricciones y Áreas</a></li>
-                    <li><a href="#seccion14" class="block py-1 px-2 rounded-md hover:bg-slate-700">14. Envíos de Retorno</a></li>
-                    <li><a href="#seccion15" class="block py-1 px-2 rounded-md hover:bg-slate-700">15. Manejo de Incidencias</a></li>
-                    <li><a href="#seccion16" class="block py-1 px-2 rounded-md hover:bg-slate-700">16. Empaque</a></li>
-                </ul>
-            </ul>
-        </nav>
-
-        <!-- Contenido Principal -->
-        <main class="w-full md:w-3/4 p-6 md:p-10">
-            
-            <!-- PARTE 1: Políticas Generales -->
-            <div id="parte1" class="mb-12">
-                <h2 class="text-3xl font-bold text-slate-800 border-b-4 border-amber-400 pb-2 mb-6">PARTE 1: Políticas Generales (Nuestro Equipo)</h2>
-                
-                <section id="seccion1" class="bg-white p-6 rounded-lg shadow-md mb-8">
-                    <h3 class="text-2xl font-semibold text-slate-700 mb-4">1. Políticas de Empleo y Contratación</h3>
-                    <div class="space-y-4 text-slate-600">
-                        <div>
-                            <h4 class="font-bold">Declaración de Igualdad y No Discriminación</h4>
-                            <p>Nos comprometemos a la igualdad de oportunidades. Todas las decisiones de empleo se basan únicamente en el mérito, las habilidades y la experiencia, sin ningún tipo de discriminación.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Proceso de Reclutamiento y Selección</h4>
-                            <p>Anunciamos nuestras vacantes en medios locales y digitales. Nuestro proceso de selección es objetivo e incluye entrevistas y pruebas prácticas (como manejo para choferes) para asegurar que contratamos personal con las habilidades, honestidad y el conocimiento de la región que necesitamos.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Tipos de Contratos de Trabajo</h4>
-                            <p>Manejamos contratos por tiempo indefinido para puestos permanentes y contratos temporales para cubrir necesidades específicas, como las temporadas de alta demanda.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Inducción y Capacitación</h4>
-                            <p>Cada nuevo integrante recibe una inducción completa sobre la empresa y sus políticas, además de una capacitación práctica y específica para su puesto, asegurando que esté listo para sus funciones desde el primer día.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Ascensos y Promociones Internas</h4>
-                            <p>Creemos en el desarrollo de nuestro equipo. Por ello, damos prioridad a nuestros colaboradores actuales para cubrir las vacantes, ofreciendo oportunidades reales de crecimiento dentro de la empresa.</p>
-                        </div>
+            <div class="form-body grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="border p-4 rounded-md">
+                    <h3 class="font-semibold mb-2">REMITENTE:</h3>
+                    <p class="data-field">Piñas de la Costa SPR de CV</p>
+                    <p class="font-semibold mt-2">CONTACTO:</p>
+                    <p class="data-field">Jefe de Logística</p>
+                    <p class="font-semibold mt-2">E-MAIL:</p>
+                    <p class="data-field">logistica@pinasdelacosta.com</p>
+                    <p class="font-semibold mt-2">TELÉFONO:</p>
+                    <p class="data-field">315-123-4567</p>
+                </div>
+                <div class="border p-4 rounded-md">
+                    <h3 class="font-semibold mb-2">CONSIGNATARIO:</h3>
+                    <p class="data-field">BATTAGLIO fruta de vivere SA</p>
+                    <p class="font-semibold mt-2">CONTACTO:</p>
+                    <p class="data-field">Matteo Mossetti</p>
+                    <p class="font-semibold mt-2">E-MAIL:</p>
+                    <p class="data-field">matteo.mossetti@battaglio.it</p>
+                    <p class="font-semibold mt-2">TELÉFONO:</p>
+                    <p class="data-field">+39 011 349 44 44</p>
+                </div>
+                <div class="md:col-span-2">
+                    <table class="w-full text-sm border-collapse table-bordered">
+                        <thead>
+                            <tr class="bg-slate-100">
+                                <th class="text-left">BULTOS/MARCAS</th>
+                                <th class="text-left">DESCRIPCIÓN DE LA MERCANCÍA</th>
+                                <th class="text-left">NÚMERO FACTURA / VALOR FACTURA</th>
+                                <th class="text-left">PESO DE LA MERCANCÍA</th>
+                                <th class="text-left">MEDIDAS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><p class="data-field">500 Cajas</p></td>
+                                <td><p class="data-field">Piña fresca</p></td>
+                                <td><p class="data-field">No. de Factura(s): PC-EXP-001 <br> Valor Factura(s): 125,000.00 EUR</p></td>
+                                <td><p class="data-field">Peso Neto: 13,000 KG <br> Peso Bruto: 14,000 KG</p></td>
+                                <td><p class="data-field">Volúmen: 14.18 M3</p></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                 <div class="md:col-span-2">
+                    <h3 class="font-semibold mb-2">INSTRUCCIONES ESPECÍFICAS:</h3>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <p><strong>INCOTERM:</strong> <span class="data-field inline-block">FOB Manzanillo</span></p>
+                        <p><strong>RÉGIMEN ADUANERO:</strong> <span class="data-field inline-block">EXPORTACIÓN DEFINITIVA A1</span></p>
+                        <p><strong>FLETE INTERNACIONAL:</strong> <span class="data-field inline-block">POR COBRAR</span></p>
+                        <p><strong>GASTOS ADUANALES:</strong> <span class="data-field inline-block">PAGADO</span></p>
+                        <p><strong>SEGURO DE CARGA:</strong> <span class="data-field inline-block">NO</span></p>
+                        <p><strong>DESTINO FINAL:</strong> <span class="data-field inline-block">Nápoles, Italia</span></p>
                     </div>
-                </section>
-
-                <section id="seccion2" class="bg-white p-6 rounded-lg shadow-md mb-8">
-                    <h3 class="text-2xl font-semibold text-slate-700 mb-4">2. Código de Conducta y Ética Profesional</h3>
-                    <div class="space-y-4 text-slate-600">
-                        <div>
-                            <h4 class="font-bold">Estándares de Comportamiento</h4>
-                            <p>Exigimos una conducta profesional y respetuosa en todo momento. Esto significa portar el uniforme correctamente, cuidar el vehículo de trabajo y ofrecer siempre un trato cortés a los clientes.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Conflictos de Intereses</h4>
-                            <p>Debes evitar cualquier situación donde tus intereses personales compitan o interfieran con los de la empresa. No puedes tener actividades comerciales que sean competencia directa de ENVÍOS RÁPIDOS SAN PEDRO.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Confidencialidad de la Información</h4>
-                            <p>La información de los clientes (direcciones, datos de contacto, etc.) es estrictamente confidencial. Es tu responsabilidad protegerla y está prohibido compartirla o usarla para cualquier fin que no sea la entrega.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Política de Regalos y Hospitalidad</h4>
-                            <p>Para mantener la imparcialidad, está prohibido aceptar dinero o regalos de valor de los clientes. Solo se permiten gestos de cortesía simbólicos que no comprometan tu profesionalismo.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Uso de Redes Sociales</h4>
-                            <p>Sé responsable en redes sociales. No publiques información confidencial de la empresa o de clientes. Tu conducta en línea, al ser identificado como empleado, debe proteger y nunca dañar la reputación de la marca.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="seccion3" class="bg-white p-6 rounded-lg shadow-md mb-8">
-                    <h3 class="text-2xl font-semibold text-slate-700 mb-4">3. Compensación y Beneficios</h3>
-                    <div class="space-y-4 text-slate-600">
-                        <div>
-                            <h4 class="font-bold">Estructura Salarial</h4>
-                            <p>Los salarios son competitivos dentro del sector logístico de Jalisco. El pago se realiza de forma quincenal mediante depósito bancario.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Bonificaciones y Comisiones</h4>
-                            <ul class="list-disc list-inside">
-                                <li><strong>Personal Operativo:</strong> Se ofrecen bonos mensuales por puntualidad en entregas, cero accidentes y cuidado del vehículo.</li>
-                                <li><strong>Personal Comercial:</strong> Se maneja un esquema de comisiones basado en la captación de nuevos clientes corporativos.</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Paquete de Beneficios</h4>
-                            <p>Todos los empleados de base cuentan con las prestaciones de ley (IMSS, aguinaldo, vacaciones). Además, se ofrece un seguro de vida y vales de despensa mensuales.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Reembolso de Gastos</h4>
-                            <p>A los choferes en rutas foráneas se les reembolsarán los gastos de casetas y combustible, previa presentación de los comprobantes correspondientes a través del formato de gastos de viaje.</p>
-                        </div>
-                    </div>
-                </section>
-                
-                <section id="seccion4" class="bg-white p-6 rounded-lg shadow-md mb-8">
-                    <h3 class="text-2xl font-semibold text-slate-700 mb-4">4. Horarios de Trabajo y Asistencia</h3>
-                    <div class="space-y-4 text-slate-600">
-                        <div>
-                            <h4 class="font-bold">Horario Laboral</h4>
-                            <ul class="list-disc list-inside">
-                                <li><strong>Oficina:</strong> Lunes a viernes de 9:00 a 18:00 hrs y sábados de 9:00 a 14:00 hrs, con una hora de comida.</li>
-                                <li><strong>Operaciones (Choferes/Almacén):</strong> Se manejan turnos rotativos para cubrir las operaciones, los cuales son asignados por el supervisor de operaciones.</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Puntualidad y Registro</h4>
-                            <p>La asistencia se registra mediante un sistema de huella digital. La puntualidad es crítica, especialmente para los operadores, ya que un retraso afecta toda la cadena de entregas del día.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Reporte de Ausencias</h4>
-                            <p>Cualquier ausencia por enfermedad o emergencia debe ser notificada al supervisor directo al menos una hora antes del inicio del turno.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Horas Extras</h4>
-                            <p>Las horas extras deben ser autorizadas previamente por el supervisor y se pagan conforme a la Ley Federal del Trabajo.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="seccion5" class="bg-white p-6 rounded-lg shadow-md mb-8">
-                    <h3 class="text-2xl font-semibold text-slate-700 mb-4">5. Salud y Seguridad en el Trabajo</h3>
-                    <div class="space-y-4 text-slate-600">
-                        <div>
-                            <h4 class="font-bold">Compromiso</h4>
-                            <p>La seguridad de nuestro personal y de la mercancía es nuestra máxima prioridad.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Normas de Seguridad Específicas</h4>
-                            <ul class="list-disc list-inside">
-                                <li><strong>Choferes:</strong> Es obligatorio realizar una inspección diaria del vehículo (frenos, llantas, luces) antes de iniciar la ruta. El uso del cinturón de seguridad es mandatorio.</li>
-                                <li><strong>Almacén:</strong> Es obligatorio el uso de calzado de seguridad. Se deben respetar las señalizaciones y utilizar el equipo adecuado para la carga y descarga de paquetes pesados.</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Procedimientos de Emergencia</h4>
-                            <p>En caso de accidente vehicular, el chofer debe contactar inmediatamente a su supervisor y a los números de emergencia proporcionados por la empresa.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Política de Cero Tolerancia (Alcohol y Drogas)</h4>
-                            <p>Está estrictamente prohibido trabajar bajo la influencia del alcohol o drogas. Se realizarán pruebas de alcoholemia aleatorias conforme a la ley.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="seccion6" class="bg-white p-6 rounded-lg shadow-md mb-8">
-                    <h3 class="text-2xl font-semibold text-slate-700 mb-4">6. Evaluación del Desempeño y Desarrollo Profesional</h3>
-                    <div class="space-y-4 text-slate-600">
-                        <div>
-                            <h4 class="font-bold">Proceso de Evaluación</h4>
-                            <p>Se realizan evaluaciones semestrales. Para los choferes, los criterios incluyen el porcentaje de entregas a tiempo, la ausencia de quejas de clientes y el estado del vehículo. Para el personal de oficina, se evalúan los objetivos del área.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Formación y Desarrollo</h4>
-                            <p>Ofrecemos cursos de capacitación continua en áreas como manejo defensivo, servicio al cliente y uso de nuestro software de logística.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Planes de Carrera</h4>
-                            <p>Apoyamos a los empleados que demuestran potencial para que puedan aspirar a puestos de mayor responsabilidad dentro de la empresa.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="seccion7" class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="text-2xl font-semibold text-slate-700 mb-4">7. Procedimientos Disciplinarios y de Terminación de Contrato</h3>
-                    <div class="space-y-4 text-slate-600">
-                        <div>
-                            <h4 class="font-bold">Acciones Sancionables</h4>
-                            <p>Incluyen impuntualidad recurrente, maltrato a la mercancía, quejas de clientes, infracciones de tránsito con el vehículo de la empresa, y el incumplimiento de las políticas de seguridad.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Proceso Disciplinario</h4>
-                            <p>El proceso sigue una escala que va desde advertencias verbales y escritas, hasta la suspensión temporal o el despido justificado en casos de faltas graves (ej. robo, trabajar bajo influencia de alcohol).</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Procedimiento de Renuncia</h4>
-                            <p>El empleado que decida terminar su relación laboral deberá notificarlo por escrito al área de RRHH. Se realizará una entrevista de salida para conocer sus motivos.</p>
-                        </div>
-                    </div>
-                </section>
+                </div>
+                <div class="md:col-span-2">
+                    <h3 class="font-semibold mb-2">AGENCIA ADUANAL:</h3>
+                    <p class="data-field">Grupo Bolt. Patente No. 2586</p>
+                </div>
             </div>
+        </div>
 
-            <!-- PARTE 2: Políticas Empresariales -->
-            <div id="parte2" class="mb-12">
-                <h2 class="text-3xl font-bold text-slate-800 border-b-4 border-amber-400 pb-2 mb-6">PARTE 2: Políticas Empresariales (Nuestra Operación)</h2>
-                 <section id="seccion8" class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="text-2xl font-semibold text-slate-700 mb-4">8. Uso de los Activos de la Empresa</h3>
-                    <div class="space-y-4 text-slate-600">
-                        <div>
-                            <h4 class="font-bold">Vehículos</h4>
-                            <p>Los vehículos de la empresa son exclusivamente para uso laboral. Está prohibido su uso para fines personales. El chofer asignado es responsable de reportar cualquier falla mecánica de inmediato.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Equipos de Cómputo y Comunicación</h4>
-                            <p>Las computadoras y teléfonos celulares proporcionados son herramientas de trabajo. El uso de internet debe limitarse a actividades relacionadas con las funciones del puesto.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Seguridad de la Información</h4>
-                            <p>Todos los empleados deben proteger las credenciales de acceso a nuestros sistemas de logística. Las bases de datos de clientes son el activo más importante y su protección es responsabilidad de todos.</p>
-                        </div>
-                    </div>
-                </section>
+        <!-- 2. Cotización Naviera -->
+        <div class="form-container">
+            <div class="form-header">
+                <h2 class="text-xl font-bold">2. Cotización de la Naviera</h2>
             </div>
-
-            <!-- PARTE 3: Políticas de Envío -->
-            <div id="parte3" class="mb-12">
-                <h2 class="text-3xl font-bold text-slate-800 border-b-4 border-amber-400 pb-2 mb-6">PARTE 3: Políticas de Envío (Nuestro Servicio al Cliente)</h2>
-                
-                <section id="seccion9" class="bg-white p-6 rounded-lg shadow-md mb-8">
-                    <h3 class="text-2xl font-semibold text-slate-700 mb-4">9. Opciones y Métodos de Envío</h3>
-                    <div class="space-y-4 text-slate-600">
-                        <div>
-                            <h4 class="font-bold">Métodos de Envío Disponibles</h4>
-                            <ul class="list-disc list-inside">
-                                <li><strong>Para envíos dentro de la Zona Metropolitana de Guadalajara (ZMG):</strong>
-                                    <ul class="list-['-_'] list-inside ml-4">
-                                        <li>Servicio Express (Mismo Día): Entrega el mismo día (recolección antes de 11 a.m.).</li>
-                                        <li>Servicio Día Siguiente: Entrega al siguiente día hábil.</li>
-                                        <li>Servicio Económico (Programado): Entrega en 2 días hábiles (opción económica).</li>
-                                    </ul>
-                                </li>
-                                <li class="mt-2"><strong>Para envíos a Municipios del Interior de Jalisco:</strong>
-                                    <ul class="list-['-_'] list-inside ml-4">
-                                        <li>Servicio Prioritario (24-48 horas): Entrega en 1-2 días hábiles a cabeceras municipales.</li>
-                                        <li>Servicio Estándar (3-5 días): Entrega en 3-5 días hábiles al resto del estado.</li>
-                                    </ul>
-                                </li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Empresas de Mensajería Utilizadas</h4>
-                            <p>No usamos intermediarios. Todas las entregas son con nuestro propio personal y vehículos.</p>
-                        </div>
-                         <div>
-                            <h4 class="font-bold">Opciones de Recogida</h4>
-                            <ul class="list-disc list-inside">
-                                <li><strong>Servicio Puerta a Puerta:</strong> Recolectamos y entregamos en su domicilio.</li>
-                                <li><strong>Entrega en Nuestro Centro Operativo (Ocurre):</strong> Puede dejar o recoger paquetes en nuestro centro operativo de Guadalajara.</li>
-                            </ul>
-                        </div>
+            <div class="form-body">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h3 class="text-lg font-bold">Hapag Lloyd</h3>
+                        <p>Servicios de Logística y Transporte Marítimo</p>
                     </div>
-                </section>
-
-                <section id="seccion10" class="bg-white p-6 rounded-lg shadow-md mb-8">
-                    <h3 class="text-2xl font-semibold text-slate-700 mb-4">10. Costos de Envío</h3>
-                    <div class="space-y-4 text-slate-600">
-                        <div>
-                            <h4 class="font-bold">Tabla de Tarifas y Cálculo de Costos</h4>
-                            <p>El costo de cada envío se calcula de forma transparente basándose en el peso volumétrico, la zona de destino y el tipo de servicio. Para obtener una cotización exacta, por favor utiliza la calculadora en nuestro sitio web o contacta a nuestro equipo.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Información sobre Envío Gratuito</h4>
-                            <p>No manejamos una política de envío gratuito estándar. Sin embargo, ofrecemos convenios y tarifas preferenciales a clientes corporativos con un alto volumen de envíos.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Aclaración sobre Impuestos y Aduanas</h4>
-                            <p>Nuestro servicio es exclusivo para Jalisco, por lo que no genera ningún tipo de impuesto de aduana, arancel o tarifa de importación/exportación.</p>
-                        </div>
+                    <div class="text-right">
+                        <p><strong>Folio No:</strong> <span class="data-field">HL-Q-98765</span></p>
+                        <p><strong>Fecha:</strong> <span class="data-field">01/09/2025</span></p>
                     </div>
-                </section>
-
-                <section id="seccion11" class="bg-white p-6 rounded-lg shadow-md mb-8">
-                    <h3 class="text-2xl font-semibold text-slate-700 mb-4">11. Tiempos de Procesamiento y Entrega</h3>
-                    <div class="space-y-4 text-slate-600">
-                        <div>
-                            <h4 class="font-bold">Tiempo Estimado de Procesamiento</h4>
-                            <p>Nuestro procesamiento es inmediato. Desde el momento en que se confirma su solicitud de recolección, su envío entra en nuestro sistema para ser asignado a la ruta de recolección más próxima en el transcurso del mismo día hábil.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Tiempos de Entrega Estimados</h4>
-                            <p>Los tiempos de entrega varían según el servicio contratado y se calculan en días hábiles (lunes a sábado): Express (Mismo día), Día Siguiente (Al siguiente día hábil), Económico (2 días hábiles), Prioritario (1 a 2 días hábiles), y Estándar (3 a 5 días hábiles).</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Información sobre la Hora de Corte</h4>
-                            <p>Para garantizar que su paquete sea recolectado el mismo día, la solicitud debe realizarse antes de nuestra hora de corte general de las 2:00 p.m. (Excepción: Para el Servicio Express, la hora de corte es a las 11:00 a.m.).</p>
-                        </div>
+                </div>
+                <div class="border p-4 rounded-md mb-6">
+                    <h4 class="font-semibold mb-2">Información del Cliente</h4>
+                    <p><strong>Cliente:</strong> <span class="data-field">Piñas de la Costa SPR de CV</span></p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 text-sm">
+                    <div><strong>Puerto de Origen:</strong><p class="data-field">Manzanillo, México</p></div>
+                    <div><strong>Puerto de Destino:</strong><p class="data-field">Nápoles, Italia</p></div>
+                    <div><strong>Mercancía:</strong><p class="data-field">Piña Fresca</p></div>
+                    <div><strong>Equipo Requerido:</strong><p class="data-field">1 x 40' High Cube Reefer</p></div>
+                </div>
+                 <table class="w-full text-sm border-collapse table-bordered mb-6">
+                    <thead class="bg-slate-100">
+                        <tr>
+                            <th>DESCRIPCIÓN</th>
+                            <th>CANTIDAD</th>
+                            <th>PRECIO UNITARIO (USD)</th>
+                            <th>TOTAL (USD)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Flete Marítimo (Ocean Freight)</td><td class="text-center">1</td><td class="text-right">4,500.00</td><td class="text-right">4,500.00</td></tr>
+                        <tr><td>Cargos en Origen (THC, Doc Fee)</td><td class="text-center">1</td><td class="text-right">350.00</td><td class="text-right">350.00</td></tr>
+                        <tr><td>Cargos en Destino (THC, Handling)</td><td class="text-center">1</td><td class="text-right">420.00</td><td class="text-right">420.00</td></tr>
+                        <tr><td>Emisión de B/L</td><td class="text-center">1</td><td class="text-right">50.00</td><td class="text-right">50.00</td></tr>
+                        <tr class="font-bold"><td colspan="3" class="text-right">Subtotal:</td><td class="text-right">5,320.00</td></tr>
+                        <tr class="font-bold"><td colspan="3" class="text-right">Total (USD):</td><td class="text-right bg-slate-200">5,320.00</td></tr>
+                    </tbody>
+                </table>
+                <div class="border p-4 rounded-md text-xs mb-6">
+                    <h4 class="font-semibold mb-2">Términos y Condiciones</h4>
+                    <ol class="list-decimal list-inside">
+                        <li>Esta cotización no incluye impuestos, aranceles, almacenajes, demoras ni maniobras adicionales.</li>
+                        <li>Tarifas sujetas a cambios sin previo aviso y a la disponibilidad de espacio y equipo.</li>
+                        <li>El seguro de la mercancía es opcional y no está incluido a menos que se especifique.</li>
+                        <li>Tiempo de tránsito es estimado y no garantizado.</li>
+                        <li>Válido por 15 días a partir de la fecha de emisión.</li>
+                    </ol>
+                </div>
+                <div class="grid grid-cols-2 gap-8 pt-4">
+                    <div class="text-center">
+                        <p class="data-field">Juan Pérez (Hapag-Lloyd)</p>
+                        <p class="font-semibold text-sm mt-1">Preparado por</p>
                     </div>
-                </section>
-
-                <section id="seccion12" class="bg-white p-6 rounded-lg shadow-md mb-8">
-                    <h3 class="text-2xl font-semibold text-slate-700 mb-4">12. Seguimiento de Pedidos</h3>
-                    <div class="space-y-4 text-slate-600">
-                        <div>
-                            <h4 class="font-bold">Cómo Recibir la Información de Seguimiento</h4>
-                            <p>Al momento de la recolección, nuestro operador le entregará un comprobante físico con su número de guía. Adicionalmente, una vez que el paquete ingrese a nuestro sistema, recibirá este mismo número por correo electrónico o SMS para su conveniencia.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Enlaces a Páginas de Seguimiento</h4>
-                            <p>El seguimiento se realiza únicamente a través de nuestro sitio web oficial: <strong>www.enviossanpedro.com/rastreo</strong></p>
-                        </div>
+                    <div class="text-center">
+                        <p class="data-field h-8"></p>
+                        <p class="font-semibold text-sm mt-1">Aceptado por (Cliente)</p>
                     </div>
-                </section>
-
-                <section id="seccion13" class="bg-white p-6 rounded-lg shadow-md mb-8">
-                    <h3 class="text-2xl font-semibold text-slate-700 mb-4">13. Restricciones y Áreas de Envío</h3>
-                     <div class="space-y-4 text-slate-600">
-                        <div>
-                            <h4 class="font-bold">Áreas y Direcciones sin Cobertura</h4>
-                            <p>Nuestro servicio es exclusivo para el estado de Jalisco. No realizamos envíos a otros estados de la República Mexicana ni al extranjero. Requerimos una dirección física completa para la entrega; no realizamos envíos a Apartados Postales.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Envío de Artículos Restringidos o Peligrosos</h4>
-                            <p>Está estrictamente prohibido el envío de materiales peligrosos, artículos ilegales, valores (dinero, joyas), animales, perecederos sin empaque adecuado y restos humanos. Nos reservamos el derecho de inspeccionar y rechazar cualquier paquete que se sospeche que contiene artículos prohibidos.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="seccion14" class="bg-white p-6 rounded-lg shadow-md mb-8">
-                    <h3 class="text-2xl font-semibold text-slate-700 mb-4">14. Política de Envíos de Retorno (Logística Inversa)</h3>
-                     <div class="space-y-4 text-slate-600">
-                        <div>
-                            <h4 class="font-bold">Instrucciones para Iniciar un Envío de Retorno</h4>
-                            <p>Un envío de retorno se gestiona como un servicio completamente nuevo. La persona interesada debe contactarnos para solicitar una nueva recolección. Se generará una nueva guía y un nuevo costo de envío.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Plazo para Aceptar un Envío de Retorno</h4>
-                            <p>Nosotros no establecemos plazos para los retornos. El acuerdo sobre el tiempo límite es una negociación directa entre el vendedor y el comprador.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Condiciones del Paquete para ser Aceptado</h4>
-                            <p>Nuestras únicas condiciones son que el paquete esté debidamente empacado para su transporte y que no contenga artículos restringidos.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Quién Cubre los Gastos de Envío del Retorno</h4>
-                            <p>El costo del flete para un envío de retorno debe ser cubierto por la persona que solicita el servicio.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Proceso de Reembolso o Envío de Nuevos Productos</h4>
-                            <p>Como empresa de transporte, no participamos en el proceso de reembolso de dinero ni en el envío de productos de reemplazo. Nuestra responsabilidad se limita a transportar el paquete.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="seccion15" class="bg-white p-6 rounded-lg shadow-md mb-8">
-                    <h3 class="text-2xl font-semibold text-slate-700 mb-4">15. Manejo de Incidencias</h3>
-                    <div class="space-y-4 text-slate-600">
-                         <div>
-                            <h4 class="font-bold">Procedimiento en Caso de Paquete Perdido, Robado o Dañado</h4>
-                            <p>Notifíquenos en un plazo máximo de 24 horas con su número de guía y fotografías (si aplica). Iniciaremos una investigación y, de ser procedente, aplicaremos la compensación correspondiente al seguro del envío contratado.</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Información de Contacto para Reportar Problemas</h4>
-                            <p>Contáctenos en nuestra Línea de Atención a Clientes (33-XXXX-XXXX) o al correo atencion@enviossanpedro.com durante nuestro horario de atención.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="seccion16" class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="text-2xl font-semibold text-slate-700 mb-4">16. Empaque</h3>
-                    <div class="space-y-4 text-slate-600">
-                        <div>
-                            <h4 class="font-bold">Responsabilidad del Cliente y Guía de Empaque</h4>
-                            <p>Es responsabilidad del remitente empacar y proteger adecuadamente el contenido de su envío. Para artículos frágiles, recomendamos usar una caja resistente, material de amortiguación y etiquetar visiblemente como "FRÁGIL". Como empresa, promovemos el uso de materiales sostenibles. No nos hacemos responsables por daños causados por un empaque deficiente.</p>
-                        </div>
-                    </div>
-                </section>
-
+                </div>
             </div>
-            
-            <!-- Pie de Página -->
-            <footer class="text-center mt-12 text-sm text-slate-500">
-                <p>&copy; 2025 ENVÍOS RÁPIDOS SAN PEDRO, S.A. DE C.V. | Manual de Políticas Internas v1.0</p>
-            </footer>
+        </div>
+        
+        <!-- 3. Factura Comercial -->
+        <div class="form-container">
+            <div class="form-header">
+                <h2 class="text-xl font-bold">3. Factura Comercial</h2>
+            </div>
+            <div class="form-body">
+                 <div class="border p-4 rounded-md mb-6">
+                    <h3 class="font-semibold mb-2">EMISOR</h3>
+                    <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                        <p><strong>Nombre:</strong> <span class="data-field">Piñas de la Costa SPR de CV</span></p>
+                        <p><strong>RFC:</strong> <span class="data-field">PIC-190531-320</span></p>
+                        <p class="col-span-2"><strong>Domicilio:</strong> <span class="data-field">Calle 21 de marzo no 50, Cihuatlán, Jalisco CP 48970</span></p>
+                        <p><strong>Régimen Fiscal:</strong> <span class="data-field">621 - Incorporación Fiscal</span></p>
+                    </div>
+                </div>
+                <div class="border p-4 rounded-md mb-6">
+                    <h3 class="font-semibold mb-2">DATOS DE FACTURA</h3>
+                     <div class="grid grid-cols-3 gap-x-4 gap-y-2 text-sm">
+                        <p><strong>Serie-Folio:</strong> <span class="data-field">A-001</span></p>
+                        <p><strong>Fecha:</strong> <span class="data-field">04/09/2025</span></p>
+                         <p><strong>Lugar de Expedición:</strong> <span class="data-field">48970</span></p>
+                        <p><strong>Moneda:</strong> <span class="data-field">EUR</span></p>
+                         <p><strong>Forma de Pago:</strong> <span class="data-field">99 - Por definir</span></p>
+                         <p><strong>Tipo Comprobante:</strong> <span class="data-field">I - Ingreso</span></p>
+                    </div>
+                </div>
+                <div class="border p-4 rounded-md mb-6">
+                    <h3 class="font-semibold mb-2">RECEPTOR</h3>
+                    <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                        <p><strong>Nombre:</strong> <span class="data-field">BATTAGLIO fruta de vivere SA</span></p>
+                        <p><strong>RFC Extranjero:</strong> <span class="data-field">IT01234567890</span></p>
+                        <p class="col-span-2"><strong>Domicilio:</strong> <span class="data-field">Interporto S.I.TO 10040 Rivalta di Torino (TO), Italia</span></p>
+                         <p><strong>Uso CFDI:</strong> <span class="data-field">G01 - Adquisición de mercancías</span></p>
+                    </div>
+                </div>
+                 <table class="w-full text-sm border-collapse table-bordered">
+                    <thead class="bg-slate-100">
+                        <tr>
+                            <th>Cantidad</th>
+                            <th>Unidad</th>
+                            <th>Descripción</th>
+                            <th>Valor Unitario</th>
+                            <th>Importe</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-center"><p class="data-field">5,000</p></td>
+                            <td class="text-center"><p class="data-field">PZA</p></td>
+                            <td><p class="data-field">Piña Fresca</p></td>
+                            <td class="text-right"><p class="data-field">€ 25.00</p></td>
+                            <td class="text-right"><p class="data-field">€ 125,000.00</p></td>
+                        </tr>
+                        <tr class="font-bold">
+                            <td colspan="4" class="text-right">Subtotal:</td>
+                            <td class="text-right">€ 125,000.00</td>
+                        </tr>
+                        <tr class="font-bold">
+                            <td colspan="4" class="text-right">Total (EUR):</td>
+                            <td class="text-right bg-slate-200">€ 125,000.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- 4. Packing List -->
+        <div class="form-container">
+            <div class="form-header"><h2 class="text-xl font-bold">4. Packing List (Lista de Empaque)</h2></div>
+            <div class="form-body">
+                <div class="grid grid-cols-2 gap-4 mb-4 text-sm">
+                    <div><strong>Exportador:</strong><p class="data-field">Piñas de la Costa SPR de CV</p></div>
+                    <div><strong>Consignatario:</strong><p class="data-field">BATTAGLIO fruta de vivere SA</p></div>
+                    <div><strong>Fecha:</strong><p class="data-field">04/09/2025</p></div>
+                    <div><strong>No. de Packing List:</strong><p class="data-field">PL-PC-001</p></div>
+                    <div><strong>Medio de Transporte:</strong><p class="data-field">Marítimo</p></div>
+                    <div><strong>No. Conocimiento de Embarque:</strong><p class="data-field">HLCUMAN12345678</p></div>
+                </div>
+                <table class="w-full text-sm border-collapse table-bordered">
+                    <thead class="bg-slate-100">
+                        <tr>
+                            <th>No. Bulto</th>
+                            <th>Descripción del producto</th>
+                            <th>Cantidad</th>
+                            <th>Peso Neto (kg)</th>
+                            <th>Peso Bruto (kg)</th>
+                            <th>Dimensiones (cm)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-center">1-500</td>
+                            <td>Cajas de cartón con 10 piñas frescas cada una.</td>
+                            <td class="text-center">5000 pz.</td>
+                            <td class="text-right">13,000</td>
+                            <td class="text-right">14,000</td>
+                            <td class="text-center">45 x 18 x 35</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4 font-bold text-sm">
+                    <div>Total Bultos:<p class="data-field">500</p></div>
+                    <div>Peso Neto Total:<p class="data-field">13,000 kg</p></div>
+                    <div>Peso Bruto Total:<p class="data-field">14,000 kg</p></div>
+                    <div>Volumen Total:<p class="data-field">14.18 m³</p></div>
+                </div>
+            </div>
+        </div>
 
-        </main>
+        <!-- 5. Certificado de Origen -->
+        <div class="form-container">
+            <div class="form-header"><h2 class="text-xl font-bold">5. Certificado de Origen (EUR.1)</h2></div>
+            <div class="form-body text-sm">
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="border p-4 rounded-md">
+                        <h3 class="font-semibold mb-2">1. Exportador</h3>
+                        <p class="data-field">Piñas de la Costa SPR de CV<br>RFC: PIC-190531-320<br>Calle 21 de marzo no 50, Cihuatlán Jalisco, CP 48970, MÉXICO</p>
+                    </div>
+                    <div class="border p-4 rounded-md">
+                        <h3 class="font-semibold mb-2">2. Consignatario</h3>
+                        <p class="data-field">BATTAGLIO fruta de vivere SA<br>Interporto S.I.TO 10040 Rivalta di Torino (TO), ITALIA</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-6 mt-6">
+                     <div class="border p-4 rounded-md">
+                        <h3 class="font-semibold mb-2">3. País de Origen</h3>
+                        <p class="data-field">México</p>
+                    </div>
+                     <div class="border p-4 rounded-md">
+                        <h3 class="font-semibold mb-2">4. País de Destino</h3>
+                        <p class="data-field">Italia</p>
+                    </div>
+                     <div class="border p-4 rounded-md">
+                        <h3 class="font-semibold mb-2">5. Medio de Transporte</h3>
+                        <p class="data-field">Marítimo</p>
+                    </div>
+                </div>
+                 <div class="border p-4 rounded-md mt-6">
+                    <h3 class="font-semibold mb-2">6. Descripción de las mercancías</h3>
+                    <table class="w-full text-sm border-collapse table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Marcas y números de los bultos</th>
+                                <th>Descripción de las mercancías</th>
+                                <th>Fracción Arancelaria</th>
+                                <th>Peso Bruto (kg)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-center">1-500</td>
+                                <td>Piñas frescas de la variedad "Ananas comosus"</td>
+                                <td class="text-center">0804.30.01</td>
+                                <td class="text-right">14,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                 <div class="border p-4 rounded-md mt-6">
+                    <h3 class="font-semibold mb-2">7. Declaración del Exportador</h3>
+                    <p>El abajo firmante, exportador de las mercancías descritas, declara que, salvo indicación en contrario, estas mercancías son de origen preferencial de MÉXICO de acuerdo con las reglas de origen del Acuerdo de Asociación Económica, Concertación Política y Cooperación entre los Estados Unidos Mexicanos y la Comunidad Europea y sus Estados Miembros.</p>
+                    <div class="mt-4 flex justify-between">
+                        <div><strong>Lugar y Fecha:</strong> <span class="data-field">Cihuatlán, Jalisco a 04/09/2025</span></div>
+                        <div><strong>Firma:</strong> <span class="italic data-field">Firma autorizada</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 6. Certificado Fitosanitario -->
+        <div class="form-container">
+            <div class="form-header"><h2 class="text-xl font-bold">6. Certificado Fitosanitario Internacional</h2></div>
+            <div class="form-body text-sm">
+                <div class="flex justify-between items-center mb-4">
+                    <div>
+                        <p class="font-bold">Secretaría de Medio Ambiente y Recursos Naturales</p>
+                        <p>Homoclave: FF-SEMARNAT-032</p>
+                    </div>
+                    <div class="text-right">
+                        <p><strong>Lugar de solicitud:</strong> <span class="data-field">Manzanillo, Colima</span></p>
+                        <p><strong>Fecha:</strong> <span class="data-field">04/09/2025</span></p>
+                    </div>
+                </div>
+                <div class="border p-4 rounded-md">
+                    <h3 class="font-semibold mb-2">I. Datos generales del solicitante</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <p><strong>Denominación o Razón Social:</strong> <span class="data-field">Piñas de la Costa SPR de CV</span></p>
+                        <p><strong>RFC:</strong> <span class="data-field">PIC-190531-320</span></p>
+                        <p class="col-span-2"><strong>Domicilio:</strong> <span class="data-field">Calle 21 de marzo no 50, Cihuatlán, Jalisco CP 48970</span></p>
+                    </div>
+                </div>
+                <div class="border p-4 rounded-md mt-4">
+                     <h3 class="font-semibold mb-2">II. Descripción del Producto</h3>
+                     <p>El producto "Piña Fresca" (Ananas comosus) ha sido inspeccionado de acuerdo con los procedimientos apropiados y se considera que está libre de plagas cuarentenarias especificadas por la parte contratante importadora y que cumple con los requisitos fitosanitarios vigentes de la parte contratante importadora, incluida la de plagas no cuarentenarias reguladas.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Certificado de Calidad -->
+        <div class="form-container">
+            <div class="form-header"><h2 class="text-xl font-bold">7. Certificado de Calidad</h2></div>
+            <div class="form-body text-sm">
+                 <div class="grid grid-cols-2 gap-6">
+                    <div class="border p-4 rounded-md">
+                        <h3 class="font-semibold mb-2">Titular del certificado:</h3>
+                        <p class="data-field">Piñas de la Costa SPR de CV</p>
+                    </div>
+                    <div class="border p-4 rounded-md">
+                        <h3 class="font-semibold mb-2">Laboratorio que expide:</h3>
+                        <p class="data-field">AgroCalidad de México S.A. de C.V.</p>
+                    </div>
+                </div>
+                <div class="border p-4 rounded-md mt-6">
+                    <h3 class="font-semibold mb-2">Materiales, productos y procesos que cubre el certificado:</h3>
+                    <p class="data-field">Producción y empaque de Piña Fresca variedad "Ananas comosus" para exportación. Cumple con los estándares de calidad Grado 1, calibre mediano, sin defectos visuales y con un nivel de madurez óptimo para el transporte internacional.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-6 mt-6">
+                    <div>
+                        <p><strong>No. de Registro del Certificado:</strong> <span class="data-field">ACM-2025-8452</span></p>
+                    </div>
+                     <div class="text-right">
+                        <p><strong>Validez:</strong> <span class="data-field">04/09/2026</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. Bill of Lading -->
+        <div class="form-container">
+            <div class="form-header"><h2 class="text-xl font-bold">8. Bill of Lading (Conocimiento de Embarque)</h2></div>
+            <div class="form-body">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h3 class="text-lg font-bold">Hapag Lloyd</h3>
+                        <p>SHORT FORM - NOT NEGOTIABLE</p>
+                    </div>
+                    <p><strong>Bill of Lading Number:</strong> <span class="data-field">HLCUMAN12345678</span></p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div class="border p-3 rounded-md">
+                        <h4 class="font-semibold mb-1">SHIPPER (FROM)</h4>
+                        <p class="data-field">Piñas de la Costa SPR de CV<br>Calle 21 de marzo no 50<br>Cihuatlán, Jalisco, 48970, México</p>
+                    </div>
+                     <div class="border p-3 rounded-md">
+                        <h4 class="font-semibold mb-1">CONSIGNEE (TO)</h4>
+                        <p class="data-field">BATTAGLIO fruta de vivere SA<br>Interporto S.I.TO, 10040<br>Rivalta di Torino (TO), Italia</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4 text-sm border p-3 rounded-md">
+                     <div><strong>Carrier Name:</strong><p class="data-field">Hapag-Lloyd AG</p></div>
+                     <div><strong>Trailer Number:</strong><p class="data-field">HLXU-123456-7</p></div>
+                     <div><strong>SCAC:</strong><p class="data-field">HLCU</p></div>
+                     <div><strong>Pro Number:</strong><p class="data-field">987654321</p></div>
+                     <div class="col-span-full"><strong>Special Instructions:</strong><p class="data-field">Mantener temperatura a +8°C. Manejar con cuidado, producto perecedero.</p></div>
+                </div>
+                 <div class="mt-4">
+                    <h4 class="font-semibold mb-2">DESCRIPTION OF GOODS</h4>
+                    <table class="w-full text-sm border-collapse table-bordered">
+                        <thead class="bg-slate-100">
+                            <tr>
+                                <th>Handling Unit</th>
+                                <th>Package</th>
+                                <th>Weight</th>
+                                <th>Commodity Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><p class="data-field text-center">500<br>CAJAS</p></td>
+                                <td><p class="data-field text-center">5000<br>PIEZAS</p></td>
+                                <td><p class="data-field text-center">14,000 KGS</p></td>
+                                <td>
+                                    <p class="data-field">
+                                        Piñas Frescas (Ananas comosus)<br>
+                                        Clasificación NMFC: 75310
+                                    </p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-xs text-slate-500 mt-4">
+                    <p>Received, subject to individually determined rates or contracts that have been agreed upon in writing between the carrier and shipper, if applicable, otherwise to the rates, classifications, and rules that have been established by the carrier and are available to the shipper, on request, and to all applicable state and federal regulations.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. Escrito Libre -->
+        <div class="form-container">
+            <div class="form-header"><h2 class="text-xl font-bold">9. Escrito Libre - Regulaciones en Italia</h2></div>
+            <div class="form-body text-sm">
+                <h3 class="font-semibold mb-2">Asunto: Principales regulaciones para la importación de frutas aplicables en Italia</h3>
+                <p class="mb-2"><strong>A quien corresponda,</strong></p>
+                <p class="mb-4">Por medio del presente, se describen las principales regulaciones y normativas que cumple nuestro envío de piña fresca (Ananas comosus) con destino a Nápoles, Italia, para la empresa BATTAGLIO fruta de vivere SA.</p>
+                <ol class="list-decimal list-inside space-y-2">
+                    <li><strong>Normas Fitosanitarias:</strong> El envío cuenta con un Certificado Fitosanitario Internacional que acredita que el producto está libre de plagas y enfermedades, conforme al Reglamento (UE) 2016/2031.</li>
+                    <li><strong>Normas de Calidad y Comercialización:</strong> El producto cumple con las normas de calidad establecidas en el Reglamento de Ejecución (UE) Nº 543/2011, que fija disposiciones de aplicación del Reglamento (CE) nº 1234/2007 en los sectores de las frutas y hortalizas.</li>
+                    <li><strong>Etiquetado:</strong> Cada caja está etiquetada indicando el país de origen (México), la variedad (Ananas comosus), la categoría ("I"), el calibre y los datos del exportador, en cumplimiento de la normativa europea.</li>
+                    <li><strong>Límites Máximos de Residuos (LMR):</strong> Se certifica que el producto respeta los LMR de plaguicidas establecidos en el Reglamento (CE) nº 396/2005.</li>
+                </ol>
+                <p class="mt-4">Se adjunta toda la documentación de soporte para validar el cumplimiento de dichas regulaciones.</p>
+                <div class="mt-8 text-center">
+                    <p class="font-semibold">Atentamente,</p>
+                    <p class="mt-4 data-field w-1/2 mx-auto">Jefe de Logística<br>Piñas de la Costa SPR de CV</p>
+                </div>
+            </div>
+        </div>
+        
     </div>
 
 </body>
