@@ -26,7 +26,13 @@
             border-top-right-radius: 0.5rem;
         }
         .form-body {
-            padding: 1.5rem;
+            /* Responsive padding */
+            padding: 1rem; 
+        }
+        @media (min-width: 768px) {
+            .form-body {
+                padding: 1.5rem;
+            }
         }
         .data-field {
             background-color: #f1f5f9;
@@ -35,6 +41,7 @@
             border: 1px solid #e2e8f0;
             font-weight: 500;
             min-height: 28px;
+            word-break: break-word; /* Helps with long text */
         }
         .table-bordered th, .table-bordered td {
             border: 1px solid #cbd5e1;
@@ -52,20 +59,25 @@
                 display: none;
             }
         }
+        /* Style for table wrapper to indicate scrollability */
+        .table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+        }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-800 p-4 md:p-8">
+<body class="bg-slate-100 text-slate-800 p-4">
 
     <div class="max-w-4xl mx-auto">
         <header class="text-center mb-8 no-print">
-            <h1 class="text-3xl font-bold text-slate-900">Documentación de Exportación Completa</h1>
+            <h1 class="text-2xl md:text-3xl font-bold text-slate-900">Documentación de Exportación Completa</h1>
             <p class="text-slate-600 mt-2">Caso práctico: Piñas de la Costa SPR de CV</p>
         </header>
 
         <!-- 1. Carta de Instrucciones -->
         <div class="form-container">
             <div class="form-header">
-                <h2 class="text-xl font-bold">1. Carta de Instrucciones para Exportación</h2>
+                <h2 class="text-lg md:text-xl font-bold">1. Carta de Instrucciones para Exportación</h2>
             </div>
             <div class="form-body grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="border p-4 rounded-md">
@@ -88,9 +100,9 @@
                     <p class="font-semibold mt-2">TELÉFONO:</p>
                     <p class="data-field">+39 011 349 44 44</p>
                 </div>
-                <div class="md:col-span-2">
-                    <table class="w-full text-sm border-collapse table-bordered">
-                        <thead>
+                <div class="md:col-span-2 table-wrapper">
+                    <table class="w-full text-sm border-collapse table-bordered min-w-[600px]">
+                        <thead class="bg-slate-100">
                             <tr class="bg-slate-100">
                                 <th class="text-left">BULTOS/MARCAS</th>
                                 <th class="text-left">DESCRIPCIÓN DE LA MERCANCÍA</th>
@@ -112,13 +124,13 @@
                 </div>
                  <div class="md:col-span-2">
                     <h3 class="font-semibold mb-2">INSTRUCCIONES ESPECÍFICAS:</h3>
-                    <div class="grid grid-cols-2 gap-4 text-sm">
-                        <p><strong>INCOTERM:</strong> <span class="data-field inline-block">FOB Manzanillo</span></p>
-                        <p><strong>RÉGIMEN ADUANERO:</strong> <span class="data-field inline-block">EXPORTACIÓN DEFINITIVA A1</span></p>
-                        <p><strong>FLETE INTERNACIONAL:</strong> <span class="data-field inline-block">POR COBRAR</span></p>
-                        <p><strong>GASTOS ADUANALES:</strong> <span class="data-field inline-block">PAGADO</span></p>
-                        <p><strong>SEGURO DE CARGA:</strong> <span class="data-field inline-block">NO</span></p>
-                        <p><strong>DESTINO FINAL:</strong> <span class="data-field inline-block">Nápoles, Italia</span></p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <p><strong>INCOTERM:</strong> <span class="data-field inline-block w-full">FOB Manzanillo</span></p>
+                        <p><strong>RÉGIMEN ADUANERO:</strong> <span class="data-field inline-block w-full">EXPORTACIÓN DEFINITIVA A1</span></p>
+                        <p><strong>FLETE INTERNACIONAL:</strong> <span class="data-field inline-block w-full">POR COBRAR</span></p>
+                        <p><strong>GASTOS ADUANALES:</strong> <span class="data-field inline-block w-full">PAGADO</span></p>
+                        <p><strong>SEGURO DE CARGA:</strong> <span class="data-field inline-block w-full">NO</span></p>
+                        <p><strong>DESTINO FINAL:</strong> <span class="data-field inline-block w-full">Nápoles, Italia</span></p>
                     </div>
                 </div>
                 <div class="md:col-span-2">
@@ -131,15 +143,15 @@
         <!-- 2. Cotización Naviera -->
         <div class="form-container">
             <div class="form-header">
-                <h2 class="text-xl font-bold">2. Cotización de la Naviera</h2>
+                <h2 class="text-lg md:text-xl font-bold">2. Cotización de la Naviera</h2>
             </div>
             <div class="form-body">
-                <div class="flex justify-between items-start mb-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start mb-6 gap-4">
                     <div>
                         <h3 class="text-lg font-bold">Hapag Lloyd</h3>
                         <p>Servicios de Logística y Transporte Marítimo</p>
                     </div>
-                    <div class="text-right">
+                    <div class="text-left sm:text-right w-full sm:w-auto">
                         <p><strong>Folio No:</strong> <span class="data-field">HL-Q-98765</span></p>
                         <p><strong>Fecha:</strong> <span class="data-field">01/09/2025</span></p>
                     </div>
@@ -148,30 +160,32 @@
                     <h4 class="font-semibold mb-2">Información del Cliente</h4>
                     <p><strong>Cliente:</strong> <span class="data-field">Piñas de la Costa SPR de CV</span></p>
                 </div>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-6 text-sm">
                     <div><strong>Puerto de Origen:</strong><p class="data-field">Manzanillo, México</p></div>
                     <div><strong>Puerto de Destino:</strong><p class="data-field">Nápoles, Italia</p></div>
                     <div><strong>Mercancía:</strong><p class="data-field">Piña Fresca</p></div>
                     <div><strong>Equipo Requerido:</strong><p class="data-field">1 x 40' High Cube Reefer</p></div>
                 </div>
-                 <table class="w-full text-sm border-collapse table-bordered mb-6">
-                    <thead class="bg-slate-100">
-                        <tr>
-                            <th>DESCRIPCIÓN</th>
-                            <th>CANTIDAD</th>
-                            <th>PRECIO UNITARIO (USD)</th>
-                            <th>TOTAL (USD)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>Flete Marítimo (Ocean Freight)</td><td class="text-center">1</td><td class="text-right">4,500.00</td><td class="text-right">4,500.00</td></tr>
-                        <tr><td>Cargos en Origen (THC, Doc Fee)</td><td class="text-center">1</td><td class="text-right">350.00</td><td class="text-right">350.00</td></tr>
-                        <tr><td>Cargos en Destino (THC, Handling)</td><td class="text-center">1</td><td class="text-right">420.00</td><td class="text-right">420.00</td></tr>
-                        <tr><td>Emisión de B/L</td><td class="text-center">1</td><td class="text-right">50.00</td><td class="text-right">50.00</td></tr>
-                        <tr class="font-bold"><td colspan="3" class="text-right">Subtotal:</td><td class="text-right">5,320.00</td></tr>
-                        <tr class="font-bold"><td colspan="3" class="text-right">Total (USD):</td><td class="text-right bg-slate-200">5,320.00</td></tr>
-                    </tbody>
-                </table>
+                <div class="table-wrapper">
+                     <table class="w-full text-sm border-collapse table-bordered mb-6 min-w-[500px]">
+                        <thead class="bg-slate-100">
+                            <tr>
+                                <th>DESCRIPCIÓN</th>
+                                <th>CANTIDAD</th>
+                                <th>PRECIO UNITARIO (USD)</th>
+                                <th>TOTAL (USD)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Flete Marítimo (Ocean Freight)</td><td class="text-center">1</td><td class="text-right">4,500.00</td><td class="text-right">4,500.00</td></tr>
+                            <tr><td>Cargos en Origen (THC, Doc Fee)</td><td class="text-center">1</td><td class="text-right">350.00</td><td class="text-right">350.00</td></tr>
+                            <tr><td>Cargos en Destino (THC, Handling)</td><td class="text-center">1</td><td class="text-right">420.00</td><td class="text-right">420.00</td></tr>
+                            <tr><td>Emisión de B/L</td><td class="text-center">1</td><td class="text-right">50.00</td><td class="text-right">50.00</td></tr>
+                            <tr class="font-bold"><td colspan="3" class="text-right">Subtotal:</td><td class="text-right">5,320.00</td></tr>
+                            <tr class="font-bold"><td colspan="3" class="text-right">Total (USD):</td><td class="text-right bg-slate-200">5,320.00</td></tr>
+                        </tbody>
+                    </table>
+                </div>
                 <div class="border p-4 rounded-md text-xs mb-6">
                     <h4 class="font-semibold mb-2">Términos y Condiciones</h4>
                     <ol class="list-decimal list-inside">
@@ -182,7 +196,7 @@
                         <li>Válido por 15 días a partir de la fecha de emisión.</li>
                     </ol>
                 </div>
-                <div class="grid grid-cols-2 gap-8 pt-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-4">
                     <div class="text-center">
                         <p class="data-field">Juan Pérez (Hapag-Lloyd)</p>
                         <p class="font-semibold text-sm mt-1">Preparado por</p>
@@ -194,25 +208,25 @@
                 </div>
             </div>
         </div>
-        
+
         <!-- 3. Factura Comercial -->
         <div class="form-container">
             <div class="form-header">
-                <h2 class="text-xl font-bold">3. Factura Comercial</h2>
+                <h2 class="text-lg md:text-xl font-bold">3. Factura Comercial</h2>
             </div>
             <div class="form-body">
                  <div class="border p-4 rounded-md mb-6">
                     <h3 class="font-semibold mb-2">EMISOR</h3>
-                    <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-sm">
                         <p><strong>Nombre:</strong> <span class="data-field">Piñas de la Costa SPR de CV</span></p>
                         <p><strong>RFC:</strong> <span class="data-field">PIC-190531-320</span></p>
-                        <p class="col-span-2"><strong>Domicilio:</strong> <span class="data-field">Calle 21 de marzo no 50, Cihuatlán, Jalisco CP 48970</span></p>
-                        <p><strong>Régimen Fiscal:</strong> <span class="data-field">621 - Incorporación Fiscal</span></p>
+                        <p class="col-span-1 sm:col-span-2"><strong>Domicilio:</strong> <span class="data-field">Calle 21 de marzo no 50, Cihuatlán, Jalisco CP 48970</span></p>
+                        <p class="col-span-1 sm:col-span-2"><strong>Régimen Fiscal:</strong> <span class="data-field">621 - Incorporación Fiscal</span></p>
                     </div>
                 </div>
                 <div class="border p-4 rounded-md mb-6">
                     <h3 class="font-semibold mb-2">DATOS DE FACTURA</h3>
-                     <div class="grid grid-cols-3 gap-x-4 gap-y-2 text-sm">
+                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-2 text-sm">
                         <p><strong>Serie-Folio:</strong> <span class="data-field">A-001</span></p>
                         <p><strong>Fecha:</strong> <span class="data-field">04/09/2025</span></p>
                          <p><strong>Lugar de Expedición:</strong> <span class="data-field">48970</span></p>
@@ -223,49 +237,51 @@
                 </div>
                 <div class="border p-4 rounded-md mb-6">
                     <h3 class="font-semibold mb-2">RECEPTOR</h3>
-                    <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-sm">
                         <p><strong>Nombre:</strong> <span class="data-field">BATTAGLIO fruta de vivere SA</span></p>
                         <p><strong>RFC Extranjero:</strong> <span class="data-field">IT01234567890</span></p>
-                        <p class="col-span-2"><strong>Domicilio:</strong> <span class="data-field">Interporto S.I.TO 10040 Rivalta di Torino (TO), Italia</span></p>
-                         <p><strong>Uso CFDI:</strong> <span class="data-field">G01 - Adquisición de mercancías</span></p>
+                        <p class="col-span-1 sm:col-span-2"><strong>Domicilio:</strong> <span class="data-field">Interporto S.I.TO 10040 Rivalta di Torino (TO), Italia</span></p>
+                         <p class="col-span-1 sm:col-span-2"><strong>Uso CFDI:</strong> <span class="data-field">G01 - Adquisición de mercancías</span></p>
                     </div>
                 </div>
-                 <table class="w-full text-sm border-collapse table-bordered">
-                    <thead class="bg-slate-100">
-                        <tr>
-                            <th>Cantidad</th>
-                            <th>Unidad</th>
-                            <th>Descripción</th>
-                            <th>Valor Unitario</th>
-                            <th>Importe</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="text-center"><p class="data-field">5,000</p></td>
-                            <td class="text-center"><p class="data-field">PZA</p></td>
-                            <td><p class="data-field">Piña Fresca</p></td>
-                            <td class="text-right"><p class="data-field">€ 25.00</p></td>
-                            <td class="text-right"><p class="data-field">€ 125,000.00</p></td>
-                        </tr>
-                        <tr class="font-bold">
-                            <td colspan="4" class="text-right">Subtotal:</td>
-                            <td class="text-right">€ 125,000.00</td>
-                        </tr>
-                        <tr class="font-bold">
-                            <td colspan="4" class="text-right">Total (EUR):</td>
-                            <td class="text-right bg-slate-200">€ 125,000.00</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="table-wrapper">
+                    <table class="w-full text-sm border-collapse table-bordered min-w-[500px]">
+                        <thead class="bg-slate-100">
+                            <tr>
+                                <th>Cantidad</th>
+                                <th>Unidad</th>
+                                <th>Descripción</th>
+                                <th>Valor Unitario</th>
+                                <th>Importe</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-center"><p class="data-field">5,000</p></td>
+                                <td class="text-center"><p class="data-field">PZA</p></td>
+                                <td><p class="data-field">Piña Fresca</p></td>
+                                <td class="text-right"><p class="data-field">€ 25.00</p></td>
+                                <td class="text-right"><p class="data-field">€ 125,000.00</p></td>
+                            </tr>
+                            <tr class="font-bold">
+                                <td colspan="4" class="text-right">Subtotal:</td>
+                                <td class="text-right">€ 125,000.00</td>
+                            </tr>
+                            <tr class="font-bold">
+                                <td colspan="4" class="text-right">Total (EUR):</td>
+                                <td class="text-right bg-slate-200">€ 125,000.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
-        
+
         <!-- 4. Packing List -->
         <div class="form-container">
-            <div class="form-header"><h2 class="text-xl font-bold">4. Packing List (Lista de Empaque)</h2></div>
+            <div class="form-header"><h2 class="text-lg md:text-xl font-bold">4. Packing List (Lista de Empaque)</h2></div>
             <div class="form-body">
-                <div class="grid grid-cols-2 gap-4 mb-4 text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 text-sm">
                     <div><strong>Exportador:</strong><p class="data-field">Piñas de la Costa SPR de CV</p></div>
                     <div><strong>Consignatario:</strong><p class="data-field">BATTAGLIO fruta de vivere SA</p></div>
                     <div><strong>Fecha:</strong><p class="data-field">04/09/2025</p></div>
@@ -273,28 +289,30 @@
                     <div><strong>Medio de Transporte:</strong><p class="data-field">Marítimo</p></div>
                     <div><strong>No. Conocimiento de Embarque:</strong><p class="data-field">HLCUMAN12345678</p></div>
                 </div>
-                <table class="w-full text-sm border-collapse table-bordered">
-                    <thead class="bg-slate-100">
-                        <tr>
-                            <th>No. Bulto</th>
-                            <th>Descripción del producto</th>
-                            <th>Cantidad</th>
-                            <th>Peso Neto (kg)</th>
-                            <th>Peso Bruto (kg)</th>
-                            <th>Dimensiones (cm)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="text-center">1-500</td>
-                            <td>Cajas de cartón con 10 piñas frescas cada una.</td>
-                            <td class="text-center">5000 pz.</td>
-                            <td class="text-right">13,000</td>
-                            <td class="text-right">14,000</td>
-                            <td class="text-center">45 x 18 x 35</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="table-wrapper">
+                    <table class="w-full text-sm border-collapse table-bordered min-w-[600px]">
+                        <thead class="bg-slate-100">
+                            <tr>
+                                <th>No. Bulto</th>
+                                <th>Descripción del producto</th>
+                                <th>Cantidad</th>
+                                <th>Peso Neto (kg)</th>
+                                <th>Peso Bruto (kg)</th>
+                                <th>Dimensiones (cm)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-center">1-500</td>
+                                <td>Cajas de cartón con 10 piñas frescas cada una.</td>
+                                <td class="text-center">5000 pz.</td>
+                                <td class="text-right">13,000</td>
+                                <td class="text-right">14,000</td>
+                                <td class="text-center">45 x 18 x 35</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4 font-bold text-sm">
                     <div>Total Bultos:<p class="data-field">500</p></div>
                     <div>Peso Neto Total:<p class="data-field">13,000 kg</p></div>
@@ -306,9 +324,9 @@
 
         <!-- 5. Certificado de Origen -->
         <div class="form-container">
-            <div class="form-header"><h2 class="text-xl font-bold">5. Certificado de Origen (EUR.1)</h2></div>
+            <div class="form-header"><h2 class="text-lg md:text-xl font-bold">5. Certificado de Origen (EUR.1)</h2></div>
             <div class="form-body text-sm">
-                <div class="grid grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="border p-4 rounded-md">
                         <h3 class="font-semibold mb-2">1. Exportador</h3>
                         <p class="data-field">Piñas de la Costa SPR de CV<br>RFC: PIC-190531-320<br>Calle 21 de marzo no 50, Cihuatlán Jalisco, CP 48970, MÉXICO</p>
@@ -318,7 +336,7 @@
                         <p class="data-field">BATTAGLIO fruta de vivere SA<br>Interporto S.I.TO 10040 Rivalta di Torino (TO), ITALIA</p>
                     </div>
                 </div>
-                <div class="grid grid-cols-3 gap-6 mt-6">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-6">
                      <div class="border p-4 rounded-md">
                         <h3 class="font-semibold mb-2">3. País de Origen</h3>
                         <p class="data-field">México</p>
@@ -332,10 +350,10 @@
                         <p class="data-field">Marítimo</p>
                     </div>
                 </div>
-                 <div class="border p-4 rounded-md mt-6">
+                 <div class="border p-4 rounded-md mt-6 table-wrapper">
                     <h3 class="font-semibold mb-2">6. Descripción de las mercancías</h3>
-                    <table class="w-full text-sm border-collapse table-bordered">
-                        <thead>
+                    <table class="w-full text-sm border-collapse table-bordered min-w-[500px]">
+                        <thead class="bg-slate-100">
                             <tr>
                                 <th>Marcas y números de los bultos</th>
                                 <th>Descripción de las mercancías</th>
@@ -356,7 +374,7 @@
                  <div class="border p-4 rounded-md mt-6">
                     <h3 class="font-semibold mb-2">7. Declaración del Exportador</h3>
                     <p>El abajo firmante, exportador de las mercancías descritas, declara que, salvo indicación en contrario, estas mercancías son de origen preferencial de MÉXICO de acuerdo con las reglas de origen del Acuerdo de Asociación Económica, Concertación Política y Cooperación entre los Estados Unidos Mexicanos y la Comunidad Europea y sus Estados Miembros.</p>
-                    <div class="mt-4 flex justify-between">
+                    <div class="mt-4 flex flex-col sm:flex-row justify-between gap-4">
                         <div><strong>Lugar y Fecha:</strong> <span class="data-field">Cihuatlán, Jalisco a 04/09/2025</span></div>
                         <div><strong>Firma:</strong> <span class="italic data-field">Firma autorizada</span></div>
                     </div>
@@ -366,24 +384,24 @@
         
         <!-- 6. Certificado Fitosanitario -->
         <div class="form-container">
-            <div class="form-header"><h2 class="text-xl font-bold">6. Certificado Fitosanitario Internacional</h2></div>
+            <div class="form-header"><h2 class="text-lg md:text-xl font-bold">6. Certificado Fitosanitario Internacional</h2></div>
             <div class="form-body text-sm">
-                <div class="flex justify-between items-center mb-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start mb-4 gap-4">
                     <div>
                         <p class="font-bold">Secretaría de Medio Ambiente y Recursos Naturales</p>
                         <p>Homoclave: FF-SEMARNAT-032</p>
                     </div>
-                    <div class="text-right">
+                    <div class="text-left sm:text-right">
                         <p><strong>Lugar de solicitud:</strong> <span class="data-field">Manzanillo, Colima</span></p>
                         <p><strong>Fecha:</strong> <span class="data-field">04/09/2025</span></p>
                     </div>
                 </div>
                 <div class="border p-4 rounded-md">
                     <h3 class="font-semibold mb-2">I. Datos generales del solicitante</h3>
-                    <div class="grid grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <p><strong>Denominación o Razón Social:</strong> <span class="data-field">Piñas de la Costa SPR de CV</span></p>
                         <p><strong>RFC:</strong> <span class="data-field">PIC-190531-320</span></p>
-                        <p class="col-span-2"><strong>Domicilio:</strong> <span class="data-field">Calle 21 de marzo no 50, Cihuatlán, Jalisco CP 48970</span></p>
+                        <p class="col-span-1 sm:col-span-2"><strong>Domicilio:</strong> <span class="data-field">Calle 21 de marzo no 50, Cihuatlán, Jalisco CP 48970</span></p>
                     </div>
                 </div>
                 <div class="border p-4 rounded-md mt-4">
@@ -395,9 +413,9 @@
 
         <!-- 7. Certificado de Calidad -->
         <div class="form-container">
-            <div class="form-header"><h2 class="text-xl font-bold">7. Certificado de Calidad</h2></div>
+            <div class="form-header"><h2 class="text-lg md:text-xl font-bold">7. Certificado de Calidad</h2></div>
             <div class="form-body text-sm">
-                 <div class="grid grid-cols-2 gap-6">
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="border p-4 rounded-md">
                         <h3 class="font-semibold mb-2">Titular del certificado:</h3>
                         <p class="data-field">Piñas de la Costa SPR de CV</p>
@@ -411,11 +429,11 @@
                     <h3 class="font-semibold mb-2">Materiales, productos y procesos que cubre el certificado:</h3>
                     <p class="data-field">Producción y empaque de Piña Fresca variedad "Ananas comosus" para exportación. Cumple con los estándares de calidad Grado 1, calibre mediano, sin defectos visuales y con un nivel de madurez óptimo para el transporte internacional.</p>
                 </div>
-                <div class="grid grid-cols-2 gap-6 mt-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-6">
                     <div>
                         <p><strong>No. de Registro del Certificado:</strong> <span class="data-field">ACM-2025-8452</span></p>
                     </div>
-                     <div class="text-right">
+                     <div class="text-left sm:text-right">
                         <p><strong>Validez:</strong> <span class="data-field">04/09/2026</span></p>
                     </div>
                 </div>
@@ -424,9 +442,9 @@
 
         <!-- 8. Bill of Lading -->
         <div class="form-container">
-            <div class="form-header"><h2 class="text-xl font-bold">8. Bill of Lading (Conocimiento de Embarque)</h2></div>
+            <div class="form-header"><h2 class="text-lg md:text-xl font-bold">8. Bill of Lading (Conocimiento de Embarque)</h2></div>
             <div class="form-body">
-                <div class="flex justify-between items-start mb-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start mb-4 gap-4">
                     <div>
                         <h3 class="text-lg font-bold">Hapag Lloyd</h3>
                         <p>SHORT FORM - NOT NEGOTIABLE</p>
@@ -443,16 +461,16 @@
                         <p class="data-field">BATTAGLIO fruta de vivere SA<br>Interporto S.I.TO, 10040<br>Rivalta di Torino (TO), Italia</p>
                     </div>
                 </div>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4 text-sm border p-3 rounded-md">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mt-4 text-sm border p-3 rounded-md">
                      <div><strong>Carrier Name:</strong><p class="data-field">Hapag-Lloyd AG</p></div>
                      <div><strong>Trailer Number:</strong><p class="data-field">HLXU-123456-7</p></div>
                      <div><strong>SCAC:</strong><p class="data-field">HLCU</p></div>
                      <div><strong>Pro Number:</strong><p class="data-field">987654321</p></div>
                      <div class="col-span-full"><strong>Special Instructions:</strong><p class="data-field">Mantener temperatura a +8°C. Manejar con cuidado, producto perecedero.</p></div>
                 </div>
-                 <div class="mt-4">
+                 <div class="mt-4 table-wrapper">
                     <h4 class="font-semibold mb-2">DESCRIPTION OF GOODS</h4>
-                    <table class="w-full text-sm border-collapse table-bordered">
+                    <table class="w-full text-sm border-collapse table-bordered min-w-[600px]">
                         <thead class="bg-slate-100">
                             <tr>
                                 <th>Handling Unit</th>
@@ -484,7 +502,7 @@
 
         <!-- 9. Escrito Libre -->
         <div class="form-container">
-            <div class="form-header"><h2 class="text-xl font-bold">9. Escrito Libre - Regulaciones en Italia</h2></div>
+            <div class="form-header"><h2 class="text-lg md:text-xl font-bold">9. Escrito Libre - Regulaciones en Italia</h2></div>
             <div class="form-body text-sm">
                 <h3 class="font-semibold mb-2">Asunto: Principales regulaciones para la importación de frutas aplicables en Italia</h3>
                 <p class="mb-2"><strong>A quien corresponda,</strong></p>
@@ -498,7 +516,7 @@
                 <p class="mt-4">Se adjunta toda la documentación de soporte para validar el cumplimiento de dichas regulaciones.</p>
                 <div class="mt-8 text-center">
                     <p class="font-semibold">Atentamente,</p>
-                    <p class="mt-4 data-field w-1/2 mx-auto">Jefe de Logística<br>Piñas de la Costa SPR de CV</p>
+                    <p class="mt-4 data-field w-full md:w-1/2 mx-auto">Jefe de Logística<br>Piñas de la Costa SPR de CV</p>
                 </div>
             </div>
         </div>
